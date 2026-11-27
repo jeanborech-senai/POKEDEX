@@ -19,7 +19,6 @@ const fetchPokemon = async (pokemon) => {
 }
 
 const renderPokemon = async (pokemon) => {
-
   pokemonName.innerHTML = 'Loading...';
   pokemonNumber.innerHTML = '';
 
@@ -29,7 +28,13 @@ const renderPokemon = async (pokemon) => {
     pokemonImage.style.display = 'block';
     pokemonName.innerHTML = data.name;
     pokemonNumber.innerHTML = data.id;
-    pokemonImage.src = data['sprites']['versions']['generation-v']['black-white']['animated']['front_default'];
+
+    const animated = data?.sprites?.versions?.['generation-v']?.['black-white']?.animated?.front_default;
+    const staticSprite = data?.sprites?.front_default;
+    const artwork = data?.sprites?.other?.['official-artwork']?.front_default;
+
+    pokemonImage.src = animated ?? staticSprite ?? artwork ?? '';
+
     input.value = '';
     searchPokemon = data.id;
   } else {
